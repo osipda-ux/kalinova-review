@@ -25,6 +25,11 @@ dialog.addEventListener('close',()=>{content.querySelector('video')?.pause();con
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}})
 $$('[data-book]').forEach(b=>b.onclick=()=>openBooking(b.dataset.book))
 function openBooking(key){
+ if(key==='session'){
+  const booking='https://n2597943.yclients.ru/company/753203/personal/select-time?o=m2201650s17270653'
+  openModal(`<h2 id="modalName">Запись на личную консультацию</h2><p>Онлайн-консультация с Анастасией Калиновой. Выберите удобную дату и время и заполните контактные данные в YCLIENTS.</p><div class="actions"><a class="btn" href="${booking}" target="_blank" rel="noopener">Выбрать дату и время</a></div><p>Запись появится в расписании Анастасии после подтверждения в YCLIENTS. Актуальная стоимость и условия указаны в форме записи.</p>`)
+  return
+ }
  const [heading,message]=messages[key]
  openModal(`<h2 id="modalName">${heading}</h2><p>Можно начать с короткого сообщения. Измените его, если хотите, и отправьте Анастасии в WhatsApp или по почте.</p><textarea aria-label="Текст обращения" maxlength="850">Здравствуйте, Анастасия! ${message}</textarea><div class="actions"><a id="wa" class="btn" target="_blank" rel="noopener">WhatsApp</a><a id="mail" class="btn outline">Написать на почту</a></div><button id="copy" class="line" aria-live="polite">Скопировать текст</button><p>Отправку подтверждаете вы в выбранном приложении. ${key==='club'?'Это предзапись без оплаты.':'Сайт не сохраняет текст обращения.'}</p>${key==='session'?'<a class="line" href="https://kalinova.pro/consulting" rel="noopener" target="_blank">Другие способы записи</a>':''}`)
  const msg=$('textarea'),copy=$('#copy')
